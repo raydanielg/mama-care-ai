@@ -1,47 +1,36 @@
-@extends('layouts.app')
+@extends('layouts.auth')
+
+@section('auth_title', 'Reset Password')
+@section('auth_subtitle', 'Please enter your email to receive a password reset link.')
 
 @section('content')
-<div class="container">
-    <div class="row justify-content-center">
-        <div class="col-md-8">
-            <div class="card">
-                <div class="card-header">{{ __('Reset Password') }}</div>
-
-                <div class="card-body">
-                    @if (session('status'))
-                        <div class="alert alert-success" role="alert">
-                            {{ session('status') }}
-                        </div>
-                    @endif
-
-                    <form method="POST" action="{{ route('password.email') }}">
-                        @csrf
-
-                        <div class="row mb-3">
-                            <label for="email" class="col-md-4 col-form-label text-md-end">{{ __('Email Address') }}</label>
-
-                            <div class="col-md-6">
-                                <input id="email" type="email" class="form-control @error('email') is-invalid @enderror" name="email" value="{{ old('email') }}" required autocomplete="email" autofocus>
-
-                                @error('email')
-                                    <span class="invalid-feedback" role="alert">
-                                        <strong>{{ $message }}</strong>
-                                    </span>
-                                @enderror
-                            </div>
-                        </div>
-
-                        <div class="row mb-0">
-                            <div class="col-md-6 offset-md-4">
-                                <button type="submit" class="btn btn-primary">
-                                    {{ __('Send Password Reset Link') }}
-                                </button>
-                            </div>
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </div>
+@if (session('status'))
+    <div class="alert alert-success shadow-sm border-0 mb-4" role="alert">
+        {{ session('status') }}
     </div>
-</div>
+@endif
+
+<form method="POST" action="{{ route('password.email') }}" class="mc-auth-form-body">
+    @csrf
+
+    <div class="mb-4">
+        <label for="email" class="form-label fw-bold small text-uppercase tracking-wider">Email Address</label>
+        <input id="email" type="email" class="form-control @error('email') is-invalid @enderror" name="email" value="{{ old('email') }}" required autocomplete="email" autofocus placeholder="name@example.com">
+        @error('email')
+            <span class="invalid-feedback" role="alert">
+                <strong>{{ $message }}</strong>
+            </span>
+        @enderror
+    </div>
+
+    <div class="d-grid gap-2">
+        <button type="submit" class="btn btn-primary btn-lg shadow-sm">
+            Send Reset Link
+        </button>
+    </div>
+
+    <div class="mt-4 text-center">
+        <p class="text-muted small mb-0">Remember your password? <a href="{{ route('login') }}" class="fw-bold text-decoration-none">Back to Login</a></p>
+    </div>
+</form>
 @endsection
