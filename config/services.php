@@ -35,4 +35,37 @@ return [
         ],
     ],
 
+    'sms' => [
+        'default' => env('SMS_PROVIDER', 'africastalking'),
+        'africastalking' => [
+            'username' => env('AFRICASTALKING_USERNAME'),
+            'api_key' => env('AFRICASTALKING_API_KEY'),
+            'from' => env('AFRICASTALKING_SENDER_ID'),
+        ],
+        'twilio' => [
+            'sid' => env('TWILIO_SID'),
+            'auth_token' => env('TWILIO_AUTH_TOKEN'),
+            'from' => env('TWILIO_PHONE_NUMBER'),
+        ],
+    ],
+
+    'ussd' => [
+        'provider' => env('USSD_PROVIDER', 'africastalking'),
+    ],
+
+    'whatsapp' => [
+        'provider' => env('WHATSAPP_PROVIDER', 'meta'),
+        'verify_token' => env('WHATSAPP_VERIFY_TOKEN'),
+        'meta' => [
+            'access_token' => env('WHATSAPP_ACCESS_TOKEN'),
+            'phone_number_id' => env('WHATSAPP_PHONE_NUMBER_ID'),
+            'business_account_id' => env('WHATSAPP_BUSINESS_ACCOUNT_ID'),
+        ],
+        'twilio' => [
+            'sid' => env('TWILIO_SID'),
+            'auth_token' => env('TWILIO_AUTH_TOKEN'),
+            'from' => env('TWILIO_WHATSAPP_NUMBER'),
+        ],
+    ],
+
 ];

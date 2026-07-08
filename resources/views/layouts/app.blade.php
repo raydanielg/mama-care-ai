@@ -23,7 +23,7 @@
         <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top py-3 border-bottom shadow-sm">
             <div class="container">
                 <a class="navbar-brand d-flex align-items-center gap-2" href="{{ url('/') }}">
-                    <img src="{{ asset('logo.jpeg') }}" alt="MamaCare AI" width="40" height="40" class="rounded-3 shadow-sm">
+                    <img src="{{ asset('logo.jpeg') }}" alt="" width="40" height="40" class="rounded-3 shadow-sm">
                     <span class="fw-bold fs-4 tracking-tight" style="color: var(--mc-teal);">MamaCare AI</span>
                 </a>
                 <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
@@ -32,10 +32,10 @@
 
                 <div class="collapse navbar-collapse" id="navbarSupportedContent">
                     <ul class="navbar-nav mx-auto mb-2 mb-lg-0 fw-medium">
-                        <li class="nav-item px-3"><a class="nav-link" href="#features">Features</a></li>
-                        <li class="nav-item px-3"><a class="nav-link" href="#impact">Our Impact</a></li>
-                        <li class="nav-item px-3"><a class="nav-link" href="#solutions">Solutions</a></li>
-                        <li class="nav-item px-3"><a class="nav-link" href="#partners">Partners</a></li>
+                        <li class="nav-item px-3"><a class="nav-link" href="{{ url('/#features') }}">Features</a></li>
+                        <li class="nav-item px-3"><a class="nav-link" href="{{ url('/#impact') }}">Our Impact</a></li>
+                        <li class="nav-item px-3"><a class="nav-link" href="{{ url('/#solutions') }}">Solutions</a></li>
+                        <li class="nav-item px-3"><a class="nav-link" href="{{ url('/#partners') }}">Partners</a></li>
                     </ul>
 
                     <div class="d-flex align-items-center gap-3">
@@ -84,8 +84,8 @@
                     <div class="col-6 col-lg-2">
                         <h6 class="fw-bold mb-4">Platform</h6>
                         <ul class="list-unstyled text-secondary">
-                            <li class="mb-2"><a href="#" class="text-decoration-none text-secondary">Features</a></li>
-                            <li class="mb-2"><a href="#" class="text-decoration-none text-secondary">Solutions</a></li>
+                            <li class="mb-2"><a href="{{ url('/#features') }}" class="text-decoration-none text-secondary">Features</a></li>
+                            <li class="mb-2"><a href="{{ url('/#solutions') }}" class="text-decoration-none text-secondary">Solutions</a></li>
                             <li class="mb-2"><a href="#" class="text-decoration-none text-secondary">USSD Support</a></li>
                         </ul>
                     </div>
@@ -93,8 +93,8 @@
                         <h6 class="fw-bold mb-4">Company</h6>
                         <ul class="list-unstyled text-secondary">
                             <li class="mb-2"><a href="#" class="text-decoration-none text-secondary">About Us</a></li>
-                            <li class="mb-2"><a href="#" class="text-decoration-none text-secondary">Impact</a></li>
-                            <li class="mb-2"><a href="#" class="text-decoration-none text-secondary">Partners</a></li>
+                            <li class="mb-2"><a href="{{ url('/#impact') }}" class="text-decoration-none text-secondary">Impact</a></li>
+                            <li class="mb-2"><a href="{{ url('/#partners') }}" class="text-decoration-none text-secondary">Partners</a></li>
                         </ul>
                     </div>
                     <div class="col-lg-4">
